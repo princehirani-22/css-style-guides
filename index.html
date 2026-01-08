@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Practice Hub - Learn CSS Interactively</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        font-weight: 800;
+      }
+
+      .tagline {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .topic-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      .topic-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      }
+
+      .topic-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .topic-card h2 {
+        color: #667eea;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .topic-desc {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .topic-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 1rem;
+      }
+
+      .topic-tag {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 4rem;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        color: white;
+      }
+
+      footer p {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .tagline {
+          font-size: 1.2rem;
+        }
+
+        .topics-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎨 CSS Practice Hub</h1>
+        <p class="tagline">Master CSS Through Interactive Examples</p>
+        <p class="description">
+          Explore comprehensive, hands-on examples of CSS concepts. Each topic
+          includes visual demonstrations, code examples, and detailed
+          explanations to help you understand how CSS works.
+        </p>
+      </header>
+
+      <div class="topics-grid">
+        <!-- Box Model -->
+        <a href="box-model.html" class="topic-card">
+          <span class="topic-icon">📦</span>
+          <h2>Box Model</h2>
+          <p class="topic-desc">
+            Understand how CSS calculates element dimensions with content,
+            padding, border, and margin. See how the same width/height produces
+            different actual sizes.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">Content</span>
+            <span class="topic-tag">Padding</span>
+            <span class="topic-tag">Border</span>
+            <span class="topic-tag">Margin</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Selectors -->
+        <a href="selectors.html" class="topic-card">
+          <span class="topic-icon">🎯</span>
+          <h2>CSS Selectors</h2>
+          <p class="topic-desc">
+            Learn how to target HTML elements using various selector types
+            including universal, type, class, ID, attribute selectors, and
+            combinators (descendant, child, sibling).
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">Universal *</span>
+            <span class="topic-tag">Class</span>
+            <span class="topic-tag">ID</span>
+            <span class="topic-tag">Combinators</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Pseudo-elements -->
+        <a href="pseudo-elements.html" class="topic-card">
+          <span class="topic-icon">✨</span>
+          <h2>Pseudo-elements</h2>
+          <p class="topic-desc">
+            Style specific parts of elements using ::before, ::after,
+            ::first-letter, ::first-line, ::selection, ::marker, ::placeholder,
+            and more.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">::before</span>
+            <span class="topic-tag">::after</span>
+            <span class="topic-tag">::first-letter</span>
+            <span class="topic-tag">::selection</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Pseudo-classes -->
+        <a href="pseudo-classes.html" class="topic-card">
+          <span class="topic-icon">🎭</span>
+          <h2>Pseudo-classes</h2>
+          <p class="topic-desc">
+            Apply styles based on element state and position. Master :hover,
+            :focus, :nth-child(), :not(), :is(), and many more powerful
+            selectors.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">:hover</span>
+            <span class="topic-tag">:nth-child()</span>
+            <span class="topic-tag">:focus</span>
+            <span class="topic-tag">:not()</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Display & Positioning -->
+        <a href="display-positioning.html" class="topic-card">
+          <span class="topic-icon">📐</span>
+          <h2>Display & Positioning</h2>
+          <p class="topic-desc">
+            Control element layout and positioning with display (block, inline,
+            inline-block, none) and position (static, relative, absolute, fixed,
+            sticky).
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">display</span>
+            <span class="topic-tag">position</span>
+            <span class="topic-tag">visibility</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Units -->
+        <a href="units.html" class="topic-card">
+          <span class="topic-icon">📏</span>
+          <h2>CSS Units</h2>
+          <p class="topic-desc">
+            Master absolute units (px, pt, cm) and relative units (%, em, rem,
+            vw, vh, vmin, vmax, fr, ch, ex). Understand when to use each unit
+            type.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">px</span>
+            <span class="topic-tag">rem</span>
+            <span class="topic-tag">%</span>
+            <span class="topic-tag">vw/vh</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Transforms -->
+        <a href="transforms.html" class="topic-card">
+          <span class="topic-icon">🔄</span>
+          <h2>CSS Transforms</h2>
+          <p class="topic-desc">
+            Transform elements in 2D and 3D space using translate, scale,
+            rotate, and skew. Learn transform-origin and transform-style for
+            advanced effects.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">translate()</span>
+            <span class="topic-tag">scale()</span>
+            <span class="topic-tag">rotate()</span>
+            <span class="topic-tag">skew()</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- Responsive Design -->
+        <a href="responsive.html" class="topic-card">
+          <span class="topic-icon">📱</span>
+          <h2>Responsive Design</h2>
+          <p class="topic-desc">
+            Create adaptive layouts with media queries, aspect-ratio,
+            object-fit, and CSS functions like clamp(), min(), max(), and
+            calc().
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">@media</span>
+            <span class="topic-tag">clamp()</span>
+            <span class="topic-tag">calc()</span>
+            <span class="topic-tag">object-fit</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- CSS Variables -->
+        <a href="variables.html" class="topic-card">
+          <span class="topic-icon">🎨</span>
+          <h2>CSS Variables</h2>
+          <p class="topic-desc">
+            Use custom properties to create reusable, maintainable stylesheets.
+            Learn --custom-property declaration and var() function for dynamic
+            theming.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">--custom-property</span>
+            <span class="topic-tag">var()</span>
+            <span class="topic-tag">:root</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Explore Examples →</span>
+          </div>
+        </a>
+
+        <!-- CSS Playground -->
+        <a href="playground.html" class="topic-card">
+          <span class="topic-icon">⚡</span>
+          <h2>CSS Playground</h2>
+          <p class="topic-desc">
+            Practice and experiment with CSS in real-time! Write HTML and CSS
+            code, see instant results, and test everything you've learned in an
+            interactive environment.
+          </p>
+          <div class="topic-items">
+            <span class="topic-tag">Live Preview</span>
+            <span class="topic-tag">Practice</span>
+            <span class="topic-tag">Experiment</span>
+          </div>
+          <div style="margin-top: 1.5rem">
+            <span class="cta-button">Start Coding →</span>
+          </div>
+        </a>
+      </div>
+
+      <footer>
+        <p>
+          💡 <strong>Tip:</strong> Click on any topic card to explore
+          interactive examples and detailed explanations!
+        </p>
+        <p style="margin-top: 1rem; opacity: 0.7">
+          Built with ❤️ for CSS learners
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Playground - Practice & Test</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .nav-home {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-home:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .practice-area {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        min-height: 500px;
+      }
+
+      .practice-title {
+        color: #667eea;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      .practice-desc {
+        color: #666;
+        text-align: center;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+      }
+
+      /* ========================================
+           ✨ Write your CSS below this line ✨
+           ======================================== */
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="nav-home">← Back to Home</a>
+
+      <header>
+        <h1>⚡ CSS Playground</h1>
+        <p class="subtitle">Practice & Experiment with CSS</p>
+        <p class="description">
+          This is your practice space! Write your HTML and CSS code directly in
+          this file. Save it and see the results instantly in your browser with
+          live-server.
+        </p>
+      </header>
+
+      <div class="practice-area">
+        <h2 class="practice-title">🎨 Your Practice Area</h2>
+        <p class="practice-desc">
+          Write your HTML below and add CSS in the style section above. The page
+          already has the purple gradient theme - just add your code!
+        </p>
+
+        <!-- ========================================
+                 ✨ Write your HTML below this line ✨
+                 ======================================== -->
+      </div>
+    </div>
+  </body>
+</html>

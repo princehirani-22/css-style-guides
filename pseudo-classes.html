@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Pseudo-classes - Interactive Examples</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .nav-home {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-home:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h2 {
+        color: #667eea;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+      .card-desc {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+      .demo-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+      }
+
+      /* :hover Demo */
+      .hover-demo {
+        padding: 20px;
+        background: #667eea;
+        color: white;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .hover-demo:hover {
+        background: #764ba2;
+        transform: scale(1.05);
+      }
+
+      /* :active Demo */
+      .active-demo {
+        padding: 20px;
+        background: #4ecdc4;
+        color: white;
+        border-radius: 12px;
+        transition: all 0.1s ease;
+        text-align: center;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .active-demo:active {
+        background: #2d9b94;
+        transform: scale(0.95);
+      }
+
+      /* :focus Demo */
+      .focus-demo {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .focus-demo:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+      }
+
+      /* :nth-child Demo */
+      .nth-child-demo div {
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 8px;
+        background: #e0e0e0;
+      }
+
+      .nth-child-demo div:nth-child(odd) {
+        background: #667eea;
+        color: white;
+      }
+
+      .nth-child-demo div:nth-child(even) {
+        background: #764ba2;
+        color: white;
+      }
+
+      /* :first-child Demo */
+      .first-child-demo p:first-child {
+        background: #ffd700;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      /* :last-child Demo */
+      .last-child-demo p:last-child {
+        background: #f093fb;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      /* :checked Demo */
+      .checked-demo input[type="checkbox"]:checked + label {
+        background: #4ecdc4;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .checked-demo label {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      /* :disabled Demo */
+      .disabled-demo input:disabled {
+        background: #e0e0e0;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      /* :not() Demo */
+      .not-demo p:not(.exclude) {
+        background: #667eea;
+        color: white;
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="nav-home">← Back to Home</a>
+
+      <header>
+        <h1>🎭 CSS Pseudo-classes</h1>
+        <p class="subtitle">Style Elements Based on State & Position</p>
+        <p class="description">
+          Pseudo-classes select elements based on their state (like :hover,
+          :focus, :checked) or position in the document tree (like :first-child,
+          :nth-child). They enable dynamic, interactive styling without
+          JavaScript.
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- :hover -->
+        <div class="card">
+          <h2>:hover</h2>
+          <p class="card-desc">
+            Applies styles when the user hovers over an element with a pointing
+            device.
+          </p>
+          <div class="demo-box">
+            <div class="hover-demo">Hover over me!</div>
+          </div>
+          <div class="code-block">
+            .element<span style="color: #66d9ef">:hover</span> {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#764ba2</span>;
+            <span style="color: #f92672">transform</span>:
+            <span style="color: #a6e22e">scale(1.05)</span>; }
+          </div>
+        </div>
+
+        <!-- :active -->
+        <div class="card">
+          <h2>:active</h2>
+          <p class="card-desc">
+            Applies styles when an element is being activated (clicked/tapped).
+          </p>
+          <div class="demo-box">
+            <div class="active-demo">Click and hold me!</div>
+          </div>
+          <div class="code-block">
+            .element<span style="color: #66d9ef">:active</span> {
+            <span style="color: #f92672">transform</span>:
+            <span style="color: #a6e22e">scale(0.95)</span>; }
+          </div>
+        </div>
+
+        <!-- :focus -->
+        <div class="card">
+          <h2>:focus</h2>
+          <p class="card-desc">
+            Applies styles when an element receives focus (clicked or tabbed
+            to).
+          </p>
+          <div class="demo-box">
+            <input
+              type="text"
+              class="focus-demo"
+              placeholder="Click or tab to focus me"
+            />
+          </div>
+          <div class="code-block">
+            input<span style="color: #66d9ef">:focus</span> {
+            <span style="color: #f92672">border-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">box-shadow</span>:
+            <span style="color: #a6e22e">0 0 0 3px rgba(...)</span>; }
+          </div>
+        </div>
+
+        <!-- :nth-child() -->
+        <div class="card">
+          <h2>:nth-child()</h2>
+          <p class="card-desc">
+            Selects elements based on their position. Accepts numbers, keywords
+            (odd/even), or formulas.
+          </p>
+          <div class="demo-box nth-child-demo">
+            <div>Item 1 (odd)</div>
+            <div>Item 2 (even)</div>
+            <div>Item 3 (odd)</div>
+            <div>Item 4 (even)</div>
+          </div>
+          <div class="code-block">
+            div<span style="color: #66d9ef">:nth-child(odd)</span> {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#667eea</span>; } div<span
+              style="color: #66d9ef"
+              >:nth-child(even)</span
+            >
+            { <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#764ba2</span>; }
+          </div>
+        </div>
+
+        <!-- :first-child -->
+        <div class="card">
+          <h2>:first-child</h2>
+          <p class="card-desc">
+            Selects an element that is the first child of its parent.
+          </p>
+          <div class="demo-box first-child-demo">
+            <p>First paragraph (styled)</p>
+            <p>Second paragraph</p>
+            <p>Third paragraph</p>
+          </div>
+          <div class="code-block">
+            p<span style="color: #66d9ef">:first-child</span> {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#ffd700</span>; }
+          </div>
+        </div>
+
+        <!-- :last-child -->
+        <div class="card">
+          <h2>:last-child</h2>
+          <p class="card-desc">
+            Selects an element that is the last child of its parent.
+          </p>
+          <div class="demo-box last-child-demo">
+            <p>First paragraph</p>
+            <p>Second paragraph</p>
+            <p>Last paragraph (styled)</p>
+          </div>
+          <div class="code-block">
+            p<span style="color: #66d9ef">:last-child</span> {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#f093fb</span>; }
+          </div>
+        </div>
+
+        <!-- :checked -->
+        <div class="card">
+          <h2>:checked</h2>
+          <p class="card-desc">
+            Selects checked checkboxes, radio buttons, or selected options.
+          </p>
+          <div class="demo-box checked-demo">
+            <input type="checkbox" id="check1" />
+            <label for="check1">Check me to see the style change!</label>
+          </div>
+          <div class="code-block">
+            input<span style="color: #66d9ef">:checked</span> + label {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#4ecdc4</span>;
+            <span style="color: #f92672">color</span>:
+            <span style="color: #a6e22e">white</span>; }
+          </div>
+        </div>
+
+        <!-- :disabled -->
+        <div class="card">
+          <h2>:disabled</h2>
+          <p class="card-desc">Selects form elements that are disabled.</p>
+          <div class="demo-box disabled-demo">
+            <input
+              type="text"
+              value="Enabled input"
+              style="
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+                border: 2px solid #667eea;
+                border-radius: 8px;
+              "
+            />
+            <input
+              type="text"
+              value="Disabled input"
+              disabled
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #ccc;
+                border-radius: 8px;
+              "
+            />
+          </div>
+          <div class="code-block">
+            input<span style="color: #66d9ef">:disabled</span> {
+            <span style="color: #f92672">opacity</span>:
+            <span style="color: #a6e22e">0.6</span>;
+            <span style="color: #f92672">cursor</span>:
+            <span style="color: #a6e22e">not-allowed</span>; }
+          </div>
+        </div>
+
+        <!-- :not() -->
+        <div class="card">
+          <h2>:not()</h2>
+          <p class="card-desc">
+            Selects elements that do NOT match the given selector. Very powerful
+            for exclusions.
+          </p>
+          <div class="demo-box not-demo">
+            <p>Styled paragraph</p>
+            <p class="exclude">Excluded paragraph (not styled)</p>
+            <p>Styled paragraph</p>
+          </div>
+          <div class="code-block">
+            p<span style="color: #66d9ef">:not(.exclude)</span> {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">color</span>:
+            <span style="color: #a6e22e">white</span>; }
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

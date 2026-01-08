@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display & Positioning - Interactive Examples</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .nav-home {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-home:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h2 {
+        color: #667eea;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+      .card-desc {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+      .demo-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        min-height: 200px;
+        position: relative;
+      }
+      .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+      }
+
+      /* Display Examples */
+      .display-block {
+        display: block;
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+      }
+
+      .display-inline {
+        display: inline;
+        background: #764ba2;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 8px;
+      }
+
+      .display-inline-block {
+        display: inline-block;
+        background: #4ecdc4;
+        color: white;
+        padding: 15px;
+        margin: 5px;
+        border-radius: 8px;
+        width: 120px;
+        text-align: center;
+      }
+
+      .display-none {
+        display: none;
+      }
+
+      /* Position Examples */
+      .position-relative-container {
+        position: relative;
+        background: #e0e0e0;
+        height: 150px;
+        border-radius: 8px;
+      }
+
+      .position-relative {
+        position: relative;
+        top: 20px;
+        left: 20px;
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        display: inline-block;
+      }
+
+      .position-absolute-container {
+        position: relative;
+        background: #e0e0e0;
+        height: 150px;
+        border-radius: 8px;
+      }
+
+      .position-absolute {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #764ba2;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+      }
+
+      .position-fixed {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #f093fb;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+      }
+
+      .position-sticky {
+        position: sticky;
+        top: 0;
+        background: #ffd700;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin: 10px 0;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="nav-home">← Back to Home</a>
+
+      <header>
+        <h1>📐 Display & Positioning</h1>
+        <p class="subtitle">Control Layout & Element Flow</p>
+        <p class="description">
+          The display property controls how elements are rendered in the
+          document flow, while the position property determines how elements are
+          positioned relative to their normal position, parent, or viewport.
+          Together, they form the foundation of CSS layouts.
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- display: block -->
+        <div class="card">
+          <h2>display: block</h2>
+          <p class="card-desc">
+            Block elements start on a new line and take up the full width
+            available.
+          </p>
+          <div class="demo-box">
+            <div class="display-block">Block Element 1</div>
+            <div class="display-block">Block Element 2</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">display</span>:
+            <span style="color: #a6e22e">block</span>;
+            <span style="color: #75715e">/* Takes full width */</span>
+            }
+          </div>
+        </div>
+
+        <!-- display: inline -->
+        <div class="card">
+          <h2>display: inline</h2>
+          <p class="card-desc">
+            Inline elements flow within text and only take up as much width as
+            necessary.
+          </p>
+          <div class="demo-box">
+            <span class="display-inline">Inline 1</span>
+            <span class="display-inline">Inline 2</span>
+            <span class="display-inline">Inline 3</span>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">display</span>:
+            <span style="color: #a6e22e">inline</span>;
+            <span style="color: #75715e">/* No width/height */</span>
+            }
+          </div>
+        </div>
+
+        <!-- display: inline-block -->
+        <div class="card">
+          <h2>display: inline-block</h2>
+          <p class="card-desc">
+            Combines inline flow with block-level sizing capabilities.
+          </p>
+          <div class="demo-box">
+            <div class="display-inline-block">Box 1</div>
+            <div class="display-inline-block">Box 2</div>
+            <div class="display-inline-block">Box 3</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">display</span>:
+            <span style="color: #a6e22e">inline-block</span>;
+            <span style="color: #75715e">/* Can set width/height */</span>
+            }
+          </div>
+        </div>
+
+        <!-- display: none -->
+        <div class="card">
+          <h2>display: none</h2>
+          <p class="card-desc">
+            Completely removes the element from the document flow (no space
+            reserved).
+          </p>
+          <div class="demo-box">
+            <div class="display-block">Visible Element</div>
+            <div class="display-none">Hidden Element</div>
+            <div class="display-block">Another Visible Element</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">display</span>:
+            <span style="color: #a6e22e">none</span>;
+            <span style="color: #75715e">/* Element is hidden */</span>
+            }
+          </div>
+        </div>
+
+        <!-- position: relative -->
+        <div class="card">
+          <h2>position: relative</h2>
+          <p class="card-desc">
+            Positioned relative to its normal position. Space is reserved in the
+            flow.
+          </p>
+          <div class="demo-box position-relative-container">
+            <div class="position-relative">Moved 20px down & right</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">position</span>:
+            <span style="color: #a6e22e">relative</span>;
+            <span style="color: #f92672">top</span>:
+            <span style="color: #a6e22e">20px</span>;
+            <span style="color: #f92672">left</span>:
+            <span style="color: #a6e22e">20px</span>; }
+          </div>
+        </div>
+
+        <!-- position: absolute -->
+        <div class="card">
+          <h2>position: absolute</h2>
+          <p class="card-desc">
+            Positioned relative to the nearest positioned ancestor. Removed from
+            flow.
+          </p>
+          <div class="demo-box position-absolute-container">
+            <div class="position-absolute">Top-right corner</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">position</span>:
+            <span style="color: #a6e22e">absolute</span>;
+            <span style="color: #f92672">top</span>:
+            <span style="color: #a6e22e">10px</span>;
+            <span style="color: #f92672">right</span>:
+            <span style="color: #a6e22e">10px</span>; }
+          </div>
+        </div>
+
+        <!-- position: fixed -->
+        <div class="card">
+          <h2>position: fixed</h2>
+          <p class="card-desc">
+            Positioned relative to the viewport. Stays in place when scrolling.
+          </p>
+          <div class="demo-box">
+            <p>
+              Scroll the page to see the fixed element in the bottom-right
+              corner!
+            </p>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">position</span>:
+            <span style="color: #a6e22e">fixed</span>;
+            <span style="color: #f92672">bottom</span>:
+            <span style="color: #a6e22e">20px</span>;
+            <span style="color: #f92672">right</span>:
+            <span style="color: #a6e22e">20px</span>; }
+          </div>
+        </div>
+
+        <!-- position: sticky -->
+        <div class="card">
+          <h2>position: sticky</h2>
+          <p class="card-desc">
+            Toggles between relative and fixed based on scroll position.
+          </p>
+          <div class="demo-box" style="height: 300px; overflow-y: scroll">
+            <div class="position-sticky">
+              I stick to the top when scrolling!
+            </div>
+            <p style="margin: 20px 0">Scroll within this box...</p>
+            <p style="margin: 20px 0">Keep scrolling...</p>
+            <p style="margin: 20px 0">Notice the sticky element!</p>
+            <p style="margin: 20px 0">More content...</p>
+            <p style="margin: 20px 0">Even more content...</p>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">position</span>:
+            <span style="color: #a6e22e">sticky</span>;
+            <span style="color: #f92672">top</span>:
+            <span style="color: #a6e22e">0</span>; }
+          </div>
+        </div>
+      </div>
+
+      <div class="position-fixed">📌 Fixed Element</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Selectors - Interactive Examples</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .nav-home {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-home:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card h2 {
+        color: #667eea;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+
+      .card-desc {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .demo-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        min-height: 200px;
+      }
+
+      .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+
+      .code-block .selector {
+        color: #66d9ef;
+      }
+      .code-block .property {
+        color: #f92672;
+      }
+      .code-block .value {
+        color: #a6e22e;
+      }
+
+      /* Universal Selector Demo */
+      .universal-demo * {
+        border: 2px dashed #667eea;
+        padding: 10px;
+        margin: 5px;
+      }
+
+      /* Type Selector Demo */
+      .type-demo p {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 10px 0;
+      }
+
+      /* Class Selector Demo */
+      .highlight {
+        background: #ffd700;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin: 10px 0;
+      }
+
+      /* ID Selector Demo */
+      #unique-element {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      /* Attribute Selector Demo */
+      .attr-demo [data-status="active"] {
+        background: #4ecdc4;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin: 5px 0;
+      }
+
+      .attr-demo [data-status="inactive"] {
+        background: #95a5a6;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin: 5px 0;
+      }
+
+      /* Descendant Selector Demo */
+      .parent .child {
+        background: #667eea;
+        color: white;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 8px;
+      }
+
+      /* Child Selector Demo */
+      .direct-parent > .direct-child {
+        background: #764ba2;
+        color: white;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 8px;
+      }
+
+      /* Adjacent Sibling Demo */
+      .sibling-demo h3 + p {
+        background: #f093fb;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+      }
+
+      /* General Sibling Demo */
+      .general-sibling-demo h3 ~ div {
+        background: #4ecdc4;
+        color: white;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="nav-home">← Back to Home</a>
+
+      <header>
+        <h1>🎯 CSS Selectors</h1>
+        <p class="subtitle">Target HTML Elements with Precision</p>
+        <p class="description">
+          CSS selectors are patterns used to select and style HTML elements.
+          They range from simple type selectors to complex combinators that
+          target elements based on their relationships. Mastering selectors is
+          essential for writing efficient, maintainable CSS.
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- Universal Selector -->
+        <div class="card">
+          <h2>* Universal Selector</h2>
+          <p class="card-desc">
+            Selects all elements on the page. Often used for CSS resets.
+          </p>
+          <div class="demo-box universal-demo">
+            <div>Div Element</div>
+            <p>Paragraph Element</p>
+            <span>Span Element</span>
+          </div>
+          <div class="code-block">
+            <span class="selector">*</span> {
+            <span class="property">border</span>:
+            <span class="value">2px dashed #667eea</span>;
+            <span class="property">padding</span>:
+            <span class="value">10px</span>; }
+          </div>
+        </div>
+
+        <!-- Type Selector -->
+        <div class="card">
+          <h2>Type Selector</h2>
+          <p class="card-desc">
+            Selects all elements of a specific HTML tag type.
+          </p>
+          <div class="demo-box type-demo">
+            <p>First paragraph</p>
+            <p>Second paragraph</p>
+            <div>This div is not selected</div>
+          </div>
+          <div class="code-block">
+            <span class="selector">p</span> {
+            <span class="property">background</span>:
+            <span class="value">linear-gradient(...)</span>;
+            <span class="property">color</span>:
+            <span class="value">white</span>; }
+          </div>
+        </div>
+
+        <!-- Class Selector -->
+        <div class="card">
+          <h2>.class Selector</h2>
+          <p class="card-desc">
+            Selects all elements with a specific class attribute. Most commonly
+            used selector.
+          </p>
+          <div class="demo-box">
+            <div class="highlight">Highlighted element</div>
+            <div>Normal element</div>
+            <div class="highlight">Another highlighted element</div>
+          </div>
+          <div class="code-block">
+            <span class="selector">.highlight</span> {
+            <span class="property">background</span>:
+            <span class="value">#ffd700</span>;
+            <span class="property">font-weight</span>:
+            <span class="value">600</span>; }
+          </div>
+        </div>
+
+        <!-- ID Selector -->
+        <div class="card">
+          <h2>#id Selector</h2>
+          <p class="card-desc">
+            Selects a single element with a specific ID. IDs must be unique on a
+            page.
+          </p>
+          <div class="demo-box">
+            <div id="unique-element">I'm unique! #unique-element</div>
+          </div>
+          <div class="code-block">
+            <span class="selector">#unique-element</span> {
+            <span class="property">background</span>:
+            <span class="value">linear-gradient(...)</span>;
+            <span class="property">text-align</span>:
+            <span class="value">center</span>; }
+          </div>
+        </div>
+
+        <!-- Attribute Selector -->
+        <div class="card">
+          <h2>[attribute] Selector</h2>
+          <p class="card-desc">
+            Selects elements based on attribute values. Very powerful for
+            dynamic styling.
+          </p>
+          <div class="demo-box attr-demo">
+            <div data-status="active">Active Item</div>
+            <div data-status="inactive">Inactive Item</div>
+            <div data-status="active">Another Active Item</div>
+          </div>
+          <div class="code-block">
+            <span class="selector">[data-status="active"]</span> {
+            <span class="property">background</span>:
+            <span class="value">#4ecdc4</span>; }
+          </div>
+        </div>
+
+        <!-- Grouping Selector -->
+        <div class="card">
+          <h2>Grouping Selectors</h2>
+          <p class="card-desc">
+            Apply the same styles to multiple selectors using commas.
+          </p>
+          <div class="demo-box">
+            <h3 style="color: #667eea; margin: 10px 0">Heading</h3>
+            <p style="color: #667eea; margin: 10px 0">Paragraph</p>
+            <span style="color: #667eea; margin: 10px 0; display: block"
+              >Span</span
+            >
+          </div>
+          <div class="code-block">
+            <span class="selector">h3, p, span</span> {
+            <span class="property">color</span>:
+            <span class="value">#667eea</span>;
+            <span class="property">margin</span>:
+            <span class="value">10px 0</span>; }
+          </div>
+        </div>
+
+        <!-- Descendant Selector -->
+        <div class="card">
+          <h2>Descendant Selector (space)</h2>
+          <p class="card-desc">
+            Selects all elements that are descendants (nested inside) of a
+            specified element.
+          </p>
+          <div class="demo-box parent">
+            <div class="child">Child element (selected)</div>
+            <div>
+              <div class="child">Nested child (also selected)</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <span class="selector">.parent .child</span> {
+            <span class="property">background</span>:
+            <span class="value">#667eea</span>;
+            <span class="property">color</span>:
+            <span class="value">white</span>; }
+          </div>
+        </div>
+
+        <!-- Child Selector -->
+        <div class="card">
+          <h2>Child Selector ></h2>
+          <p class="card-desc">
+            Selects only direct children, not all descendants.
+          </p>
+          <div class="demo-box direct-parent">
+            <div class="direct-child">Direct child (selected)</div>
+            <div>
+              <div class="direct-child">Nested child (NOT selected)</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <span class="selector">.direct-parent > .direct-child</span> {
+            <span class="property">background</span>:
+            <span class="value">#764ba2</span>; }
+          </div>
+        </div>
+
+        <!-- Adjacent Sibling -->
+        <div class="card">
+          <h2>Adjacent Sibling +</h2>
+          <p class="card-desc">
+            Selects an element that immediately follows another specific
+            element.
+          </p>
+          <div class="demo-box sibling-demo">
+            <h3>Heading</h3>
+            <p>This paragraph immediately follows h3 (selected)</p>
+            <p>This paragraph doesn't (not selected)</p>
+          </div>
+          <div class="code-block">
+            <span class="selector">h3 + p</span> {
+            <span class="property">background</span>:
+            <span class="value">#f093fb</span>;
+            <span class="property">color</span>:
+            <span class="value">white</span>; }
+          </div>
+        </div>
+
+        <!-- General Sibling -->
+        <div class="card">
+          <h2>General Sibling ~</h2>
+          <p class="card-desc">
+            Selects all siblings that follow a specific element (not just the
+            immediate one).
+          </p>
+          <div class="demo-box general-sibling-demo">
+            <h3>Heading</h3>
+            <div>First sibling div (selected)</div>
+            <p>Paragraph in between</p>
+            <div>Second sibling div (also selected)</div>
+          </div>
+          <div class="code-block">
+            <span class="selector">h3 ~ div</span> {
+            <span class="property">background</span>:
+            <span class="value">#4ecdc4</span>;
+            <span class="property">color</span>:
+            <span class="value">white</span>; }
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Variables - Interactive Examples</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --accent-color: #4ecdc4;
+        --spacing-sm: 10px;
+        --spacing-md: 20px;
+        --spacing-lg: 40px;
+        --border-radius: 12px;
+        --transition-speed: 0.3s;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        min-height: 100vh;
+        padding: var(--spacing-lg) var(--spacing-md);
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .nav-home {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        transition: all var(--transition-speed) ease;
+      }
+
+      .nav-home:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-5px);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: var(--spacing-lg);
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: var(--spacing-md);
+        padding: var(--spacing-lg);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: transform var(--transition-speed) ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h2 {
+        color: var(--primary-color);
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+      .card-desc {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+      .demo-box {
+        background: #f8f9fa;
+        border-radius: var(--border-radius);
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+      }
+      .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: var(--spacing-sm);
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+      }
+
+      .variable-box {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        padding: var(--spacing-md);
+        margin: var(--spacing-sm) 0;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        text-align: center;
+        transition: all var(--transition-speed) ease;
+      }
+
+      .theme-toggle {
+        padding: var(--spacing-md);
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition-speed) ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--secondary-color);
+        transform: scale(1.05);
+      }
+
+      .dynamic-demo {
+        --box-color: #667eea;
+        --box-size: 100px;
+
+        width: var(--box-size);
+        height: var(--box-size);
+        background: var(--box-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        margin: var(--spacing-md) auto;
+        transition: all var(--transition-speed) ease;
+      }
+
+      .dynamic-demo:hover {
+        --box-color: #f093fb;
+        --box-size: 150px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="nav-home">← Back to Home</a>
+
+      <header>
+        <h1>🎨 CSS Variables</h1>
+        <p class="subtitle">Custom Properties for Dynamic Styling</p>
+        <p class="description">
+          CSS Variables (Custom Properties) allow you to store values that can
+          be reused throughout your stylesheet. They make your code more
+          maintainable, enable dynamic theming, and can be changed with
+          JavaScript. Define with --property-name and use with
+          var(--property-name).
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- Basic Variables -->
+        <div class="card">
+          <h2>Defining Variables</h2>
+          <p class="card-desc">
+            Define custom properties in :root for global access, or in any
+            selector for local scope.
+          </p>
+          <div class="demo-box">
+            <div class="variable-box">Using CSS Variables!</div>
+          </div>
+          <div class="code-block">
+            <span style="color: #66d9ef">:root</span> {
+            <span style="color: #f92672">--primary-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">--spacing</span>:
+            <span style="color: #a6e22e">20px</span>; } .element {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">var(--primary-color)</span>;
+            <span style="color: #f92672">padding</span>:
+            <span style="color: #a6e22e">var(--spacing)</span>; }
+          </div>
+        </div>
+
+        <!-- Color Variables -->
+        <div class="card">
+          <h2>Color System</h2>
+          <p class="card-desc">
+            Create a consistent color palette using variables for easy theme
+            management.
+          </p>
+          <div class="demo-box">
+            <div
+              style="
+                background: var(--primary-color);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Primary Color
+            </div>
+            <div
+              style="
+                background: var(--secondary-color);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Secondary Color
+            </div>
+            <div
+              style="
+                background: var(--accent-color);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Accent Color
+            </div>
+          </div>
+          <div class="code-block">
+            <span style="color: #66d9ef">:root</span> {
+            <span style="color: #f92672">--primary-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">--secondary-color</span>:
+            <span style="color: #a6e22e">#764ba2</span>;
+            <span style="color: #f92672">--accent-color</span>:
+            <span style="color: #a6e22e">#4ecdc4</span>; }
+          </div>
+        </div>
+
+        <!-- Spacing Variables -->
+        <div class="card">
+          <h2>Spacing System</h2>
+          <p class="card-desc">
+            Define consistent spacing values for margins, padding, and gaps.
+          </p>
+          <div class="demo-box">
+            <div
+              style="
+                background: var(--primary-color);
+                color: white;
+                padding: var(--spacing-sm);
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Small Spacing (10px)
+            </div>
+            <div
+              style="
+                background: var(--primary-color);
+                color: white;
+                padding: var(--spacing-md);
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Medium Spacing (20px)
+            </div>
+            <div
+              style="
+                background: var(--primary-color);
+                color: white;
+                padding: var(--spacing-lg);
+                border-radius: 8px;
+                margin: 5px 0;
+              "
+            >
+              Large Spacing (40px)
+            </div>
+          </div>
+          <div class="code-block">
+            <span style="color: #66d9ef">:root</span> {
+            <span style="color: #f92672">--spacing-sm</span>:
+            <span style="color: #a6e22e">10px</span>;
+            <span style="color: #f92672">--spacing-md</span>:
+            <span style="color: #a6e22e">20px</span>;
+            <span style="color: #f92672">--spacing-lg</span>:
+            <span style="color: #a6e22e">40px</span>; }
+          </div>
+        </div>
+
+        <!-- Fallback Values -->
+        <div class="card">
+          <h2>Fallback Values</h2>
+          <p class="card-desc">
+            Provide fallback values in case a variable is not defined.
+          </p>
+          <div class="demo-box">
+            <div
+              style="
+                background: var(--undefined-color, #667eea);
+                color: white;
+                padding: 20px;
+                border-radius: 12px;
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              Using fallback color!
+            </div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">var(--undefined-color, #667eea)</span>;
+            <span style="color: #75715e">/* Falls back to #667eea */</span>
+            }
+          </div>
+        </div>
+
+        <!-- Dynamic Variables -->
+        <div class="card">
+          <h2>Dynamic Variables</h2>
+          <p class="card-desc">
+            Variables can be changed dynamically, even on hover! Try hovering
+            over the box.
+          </p>
+          <div class="demo-box">
+            <div class="dynamic-demo">Hover me!</div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">--box-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">background</span>:
+            <span style="color: #a6e22e">var(--box-color)</span>; }
+            .element:hover { <span style="color: #f92672">--box-color</span>:
+            <span style="color: #a6e22e">#f093fb</span>; }
+          </div>
+        </div>
+
+        <!-- Calculations -->
+        <div class="card">
+          <h2>Calculations with Variables</h2>
+          <p class="card-desc">
+            Use variables in calc() for dynamic calculations.
+          </p>
+          <div class="demo-box">
+            <div
+              style="
+                --base-size: 100px;
+                width: calc(var(--base-size) * 2);
+                background: linear-gradient(
+                  135deg,
+                  var(--primary-color),
+                  var(--secondary-color)
+                );
+                color: white;
+                padding: 20px;
+                border-radius: 12px;
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              Width: calc(var(--base-size) × 2)
+            </div>
+          </div>
+          <div class="code-block">
+            .element {
+            <span style="color: #f92672">--base-size</span>:
+            <span style="color: #a6e22e">100px</span>;
+            <span style="color: #f92672">width</span>:
+            <span style="color: #a6e22e">calc(var(--base-size) * 2)</span>; }
+          </div>
+        </div>
+
+        <!-- Nested Variables -->
+        <div class="card">
+          <h2>Nested Variables</h2>
+          <p class="card-desc">
+            Variables can reference other variables for complex systems.
+          </p>
+          <div class="demo-box">
+            <div
+              style="
+                --base-color: #667eea;
+                --button-bg: var(--base-color);
+                background: var(--button-bg);
+                color: white;
+                padding: 20px;
+                border-radius: 12px;
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              Nested Variables
+            </div>
+          </div>
+          <div class="code-block">
+            <span style="color: #66d9ef">:root</span> {
+            <span style="color: #f92672">--base-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">--button-bg</span>:
+            <span style="color: #a6e22e">var(--base-color)</span>; }
+          </div>
+        </div>
+
+        <!-- Complete Theme -->
+        <div class="card">
+          <h2>Complete Theme System</h2>
+          <p class="card-desc">
+            Combine all concepts for a complete, maintainable design system.
+          </p>
+          <div class="demo-box">
+            <div class="variable-box">Fully themed component!</div>
+            <p style="color: #666; margin-top: 15px; text-align: center">
+              This entire page uses CSS variables for colors, spacing,
+              transitions, and more!
+            </p>
+          </div>
+          <div class="code-block">
+            <span style="color: #66d9ef">:root</span> {
+            <span style="color: #f92672">--primary-color</span>:
+            <span style="color: #a6e22e">#667eea</span>;
+            <span style="color: #f92672">--spacing-md</span>:
+            <span style="color: #a6e22e">20px</span>;
+            <span style="color: #f92672">--border-radius</span>:
+            <span style="color: #a6e22e">12px</span>;
+            <span style="color: #f92672">--transition-speed</span>:
+            <span style="color: #a6e22e">0.3s</span>; }
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
